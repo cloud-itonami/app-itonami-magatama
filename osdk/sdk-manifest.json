@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-magatama-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMagatama",
+  "ontologySha256": "7abc88569198b1f27f4b60b0ba4954de220e1db7951d36d33930371297580eff",
+  "ontologyMetadataSha256": "839b817da33f1567a02bef4740adca5430beb0d61fad9183889727756dd4a078",
+  "sdkTreeSha256": "33c8b39f456d7900be51fb769c3b946a0a81d66cd881fd05e882473828c1d32f",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "44049e8b77a7c24a526ee61c24c2fe1466b747b75ebf22955d5c3d6e0d23f39d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "26af630e851436f726d478555fd7a9be74f0176d7255c653cc486ea7a9c8fcbb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "17b457ade26355f4db1316a9a90c57639f2952ec586d86f81c260145f72d874d"
+    },
+    {
+      "path": "sdk/ontology/actions/gradeEvidenceSource.ts",
+      "sha256": "d58bb036d4df8eda1d697dc811825595d4c8dca783e44a9f8db5fad2fa04867e"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "0b5a8d322ac938f3e53f93bdecc0732048d207191b8b8ea7b392162a834cb8c5"
+    },
+    {
+      "path": "sdk/ontology/actions/recomputeFlowGraph.ts",
+      "sha256": "a5c5985575a9d76cc91cd05062ffb46b037e6f319acf52a32f125ee687b89c51"
+    },
+    {
+      "path": "sdk/ontology/actions/routeReferral.ts",
+      "sha256": "2a7a4929da6feb9d5857c901d3529aef891ea0e22042896ef017ef00c43b5a0a"
+    },
+    {
+      "path": "sdk/ontology/actions/synthesizeTreatmentSummary.ts",
+      "sha256": "44cf8de952eb43452c311b48031633ab633727565ce0112c65d8d23287951af7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "40fb1e15c8c8a1278ebe7f0901c4046ccc3d1949b72fe1403af54427440e01f6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d40b5f9b86ce4edaee48cffa9fd479f8598f28db710840e1b02b3ec0236a4531"
+    },
+    {
+      "path": "sdk/ontology/objects/ShionomeFlowGraph.ts",
+      "sha256": "2b58ea5fa37d9fb7be33d9771d8ad4219d019e58b83d28e19b2b767f125bed15"
+    },
+    {
+      "path": "sdk/ontology/objects/ShionomeRegimeSnapshot.ts",
+      "sha256": "cb84b8750b05d0d35387ff0e3f8e311e1e473753af2fcd4f210e4b6153e669b1"
+    },
+    {
+      "path": "sdk/ontology/objects/ShionomeSocialPost.ts",
+      "sha256": "fd1700f43f4fde80ab8498a532a8750936908e8491532c6ab89230c5926e0898"
+    },
+    {
+      "path": "sdk/ontology/objects/SuiminEvidenceGrade.ts",
+      "sha256": "da0d990f351a17b61396477fa239e8d88bfaf7928d0ea9ce62821a3dc73089da"
+    },
+    {
+      "path": "sdk/ontology/objects/SuiminReferralRoute.ts",
+      "sha256": "e554ac72450295c0120ef8ece9434753ca58bc95b6a0378c38ed150007a2b31d"
+    },
+    {
+      "path": "sdk/ontology/objects/SuiminTreatmentSynthesis.ts",
+      "sha256": "b26626141f2cf3e21573bb3b7a39c39dbfd07e64b2e1b6e3165de114d5336060"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
