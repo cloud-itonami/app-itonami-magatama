@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace gradeEvidenceSource {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,7 +56,7 @@ export namespace gradeEvidenceSource {
     gradedAt: {
       displayName: 'GradedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     gradeLevel: {
@@ -53,17 +65,23 @@ export namespace gradeEvidenceSource {
       nullable: false;
       type: 'string';
     };
-    requiresCorroboration: {
-      displayName: 'RequiresCorroboration';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceCount: {
-      displayName: 'SourceCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceIdentifier: {
+      displayName: 'SourceIdentifier';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,13 @@ export namespace gradeEvidenceSource {
   };
 
   /**
-   * Assign or update an evidence grade for a source based on corroboration count and recency checks.
+   * Assigns a population-level evidence grade to a source, computing confidence and validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +115,15 @@ export namespace gradeEvidenceSource {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly gradedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly gradedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly gradeLevel: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresCorroboration?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceIdentifier: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace gradeEvidenceSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign or update an evidence grade for a source based on corroboration count and recency checks.
+     * Assigns a population-level evidence grade to a source, computing confidence and validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: gradeEvidenceSource.Params,
@@ -124,28 +148,31 @@ export namespace gradeEvidenceSource {
 }
 
 /**
- * Assign or update an evidence grade for a source based on corroboration count and recency checks.
+ * Assigns a population-level evidence grade to a source, computing confidence and validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} gradedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [gradedAt]
  * @param {ActionParam.PrimitiveType<"string">} gradeLevel
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresCorroboration]
- * @param {ActionParam.PrimitiveType<"integer">} sourceCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceIdentifier
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface gradeEvidenceSource extends ActionDefinition<gradeEvidenceSource.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'gradeEvidenceSource';
-    description: 'Assign or update an evidence grade for a source based on corroboration count and recency checks.';
+    description: 'Assigns a population-level evidence grade to a source, computing confidence and validation digest.';
     displayName: 'Grade Evidence Source';
     modifiedEntities: {
       SuiminEvidenceGrade: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "grade-evidence-source": {
       "apiName": "grade-evidence-source",
-      "description": "Assign or update an evidence grade for a source based on corroboration count and recency checks.",
+      "description": "Assigns a population-level evidence grade to a source, computing confidence and validation digest.",
       "displayName": "Grade Evidence Source",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -115,24 +133,33 @@
           },
           "description": "",
           "displayName": "GradedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "requiresCorroboration": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RequiresCorroboration",
           "required": false,
           "typeClasses": []
         },
-        "sourceCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SourceCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceIdentifier",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Publish a social communication artifact after verifying disclaimer presence and operator signature gates.",
+      "description": "Publishes a social post after passing disclaimer, operator, and signature gates.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -258,13 +294,22 @@
             }
           }
         },
-        "hasDisclaimer": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasDisclaimer",
+          "displayName": "IsPublished",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "postContent": {
@@ -282,7 +327,16 @@
           },
           "description": "",
           "displayName": "PublishedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signatureVerified": {
@@ -291,7 +345,7 @@
           },
           "description": "",
           "displayName": "SignatureVerified",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "recompute-flow-graph": {
       "apiName": "recompute-flow-graph",
-      "description": "Trigger recomputation of the flow graph topology and transition weights from the latest regime observations.",
+      "description": "Triggers recomputation of the flow graph from the latest regime snapshots.",
       "displayName": "Recompute Flow Graph",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -427,28 +490,19 @@
         },
         "graphVersion": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
           "displayName": "GraphVersion",
           "required": true,
           "typeClasses": []
         },
-        "isStable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsStable",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastComputedAt": {
+        "lastRecomputedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastComputedAt",
+          "displayName": "LastRecomputedAt",
           "required": false,
           "typeClasses": []
         },
@@ -459,6 +513,24 @@
           "description": "",
           "displayName": "NodeCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +557,7 @@
     },
     "route-referral": {
       "apiName": "route-referral",
-      "description": "Create a referral route to local care resources after passing the suimin disclaimer gate.",
+      "description": "Creates a referral route directing toward local care resources based on graded evidence and flow context.",
       "displayName": "Route Referral",
       "operations": [
         {
@@ -494,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -503,22 +584,13 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationType": {
+        "destinationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DestinationType",
+          "displayName": "DestinationCode",
           "required": true,
-          "typeClasses": []
-        },
-        "disclaimerAcknowledged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DisclaimerAcknowledged",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -600,6 +672,24 @@
               }
             }
           }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "routedAt": {
           "dataType": {
@@ -621,7 +711,7 @@
         },
         "urgencyLevel": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
           "displayName": "UrgencyLevel",
@@ -643,7 +733,7 @@
     },
     "synthesize-treatment-summary": {
       "apiName": "synthesize-treatment-summary",
-      "description": "Produce a population-level treatment synthesis from graded evidence, enforcing the no-individual-recommendation invariant.",
+      "description": "Produces a population-level treatment summary from graded evidence, applying mandatory disclaimers.",
       "displayName": "Synthesize Treatment Summary",
       "operations": [
         {
@@ -652,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -659,6 +758,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "disclaimerApplied": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DisclaimerApplied",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -679,12 +787,12 @@
           "required": true,
           "typeClasses": []
         },
-        "evidenceBasisCount": {
+        "evidenceCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "EvidenceBasisCount",
+          "displayName": "EvidenceCount",
           "required": true,
           "typeClasses": []
         },
@@ -750,21 +858,30 @@
             }
           }
         },
-        "isIndividualRecommendation": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsIndividualRecommendation",
-          "required": false,
-          "typeClasses": []
-        },
-        "synthesisSummary": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SynthesisSummary",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "summaryText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SummaryText",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-magatama under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ShionomeFlowGraph": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -922,10 +1031,19 @@
       "linkTypes": [
         {
           "apiName": "regimeSnapshots",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "regimeSnapshots",
-          "linkTypeRid": "ri.ShionomeFlowGraph.flow-graph-contains-regime.ShionomeRegimeSnapshot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShionomeRegimeSnapshot.regime-informs-flow-graph.ShionomeFlowGraph",
           "objectTypeApiName": "ShionomeRegimeSnapshot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referralRoutes",
+          "cardinality": "MANY",
+          "displayName": "referralRoutes",
+          "linkTypeRid": "ri.ShionomeFlowGraph.flow-graph-contextualizes-route.SuiminReferralRoute",
+          "objectTypeApiName": "SuiminReferralRoute",
           "status": "ACTIVE"
         }
       ],
@@ -933,8 +1051,8 @@
         "aliases": [],
         "apiName": "ShionomeFlowGraph",
         "datasources": [],
-        "description": "A directed graph of flow states and transitions observed by the magatama organ, representing aggregate regime dynamics across the Tamaki organism.",
-        "displayName": "Shionome Flow Graph",
+        "description": "A directed graph of flow nodes and edges representing population movement patterns across the Shionome pipeline.",
+        "displayName": "Flow Graph",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -943,6 +1061,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShionomeFlowGraph.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1017,7 +1147,7 @@
           },
           "graphVersion": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
             "displayName": "GraphVersion",
             "rid": "ri.ShionomeFlowGraph.graphVersion",
@@ -1027,24 +1157,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsStable",
-            "rid": "ri.ShionomeFlowGraph.isStable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastComputedAt": {
+          "lastRecomputedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastComputedAt",
-            "rid": "ri.ShionomeFlowGraph.lastComputedAt",
+            "displayName": "LastRecomputedAt",
+            "rid": "ri.ShionomeFlowGraph.lastRecomputedAt",
             "status": {
               "type": "active"
             },
@@ -1057,6 +1175,30 @@
             },
             "displayName": "NodeCount",
             "rid": "ri.ShionomeFlowGraph.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShionomeFlowGraph.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShionomeFlowGraph.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1097,7 +1239,7 @@
     "ShionomeRegimeSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1106,20 +1248,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingFlowGraph",
-          "cardinality": "ONE",
-          "displayName": "containingFlowGraph",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShionomeFlowGraph.flow-graph-contains-regime.ShionomeRegimeSnapshot",
+          "apiName": "flowGraphs",
+          "cardinality": "MANY",
+          "displayName": "flowGraphs",
+          "linkTypeRid": "ri.ShionomeRegimeSnapshot.regime-informs-flow-graph.ShionomeFlowGraph",
           "objectTypeApiName": "ShionomeFlowGraph",
           "status": "ACTIVE"
         },
         {
-          "apiName": "informedEvidenceGrades",
-          "cardinality": "MANY",
-          "displayName": "informedEvidenceGrades",
-          "linkTypeRid": "ri.ShionomeRegimeSnapshot.regime-snapshot-informs-evidence.SuiminEvidenceGrade",
-          "objectTypeApiName": "SuiminEvidenceGrade",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shionome-suimin-pipeline-to-repository-anchor.ShionomeRegimeSnapshot",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shionome-suimin-pipeline-to-canonical-parent.ShionomeRegimeSnapshot",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1127,8 +1278,8 @@
         "aliases": [],
         "apiName": "ShionomeRegimeSnapshot",
         "datasources": [],
-        "description": "An aggregate observation of population-level regime state captured by the regime observer cell.",
-        "displayName": "Shionome Regime Snapshot",
+        "description": "An aggregate observation of population-level flow regimes captured by the shionome_regime_observer cell.",
+        "displayName": "Regime Snapshot",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1137,12 +1288,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ShionomeRegimeSnapshot.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShionomeRegimeSnapshot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1197,6 +1348,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "flowMagnitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FlowMagnitude",
+            "rid": "ri.ShionomeRegimeSnapshot.flowMagnitude",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1209,12 +1372,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAnomalous": {
+          "isStable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAnomalous",
-            "rid": "ri.ShionomeRegimeSnapshot.isAnomalous",
+            "displayName": "IsStable",
+            "rid": "ri.ShionomeRegimeSnapshot.isStable",
             "status": {
               "type": "active"
             },
@@ -1233,12 +1396,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShionomeRegimeSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "regimeLabel": {
             "dataType": {
               "type": "string"
             },
             "displayName": "RegimeLabel",
             "rid": "ri.ShionomeRegimeSnapshot.regimeLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShionomeRegimeSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1279,7 +1466,7 @@
     "ShionomeSocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1288,9 +1475,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivenSynthesis",
+          "apiName": "treatmentSyntheses",
           "cardinality": "ONE",
-          "displayName": "drivenSynthesis",
+          "displayName": "treatmentSyntheses",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SuiminTreatmentSynthesis.synthesis-drives-social-post.ShionomeSocialPost",
           "objectTypeApiName": "SuiminTreatmentSynthesis",
@@ -1301,8 +1488,8 @@
         "aliases": [],
         "apiName": "ShionomeSocialPost",
         "datasources": [],
-        "description": "A published social communication artifact produced by the shionome social post cell, subject to disclaimer and signature gates.",
-        "displayName": "Shionome Social Post",
+        "description": "A governed social media post produced by the shionome_social_post cell, subject to disclaimer and signature gates.",
+        "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1311,6 +1498,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShionomeSocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1371,12 +1570,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasDisclaimer": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasDisclaimer",
-            "rid": "ri.ShionomeSocialPost.hasDisclaimer",
+            "displayName": "IsPublished",
+            "rid": "ri.ShionomeSocialPost.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShionomeSocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1401,6 +1612,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.ShionomeSocialPost.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShionomeSocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1453,7 +1676,7 @@
     "SuiminEvidenceGrade": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1462,27 +1685,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "informingRegimeSnapshot",
-          "cardinality": "ONE",
-          "displayName": "informingRegimeSnapshot",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShionomeRegimeSnapshot.regime-snapshot-informs-evidence.SuiminEvidenceGrade",
-          "objectTypeApiName": "ShionomeRegimeSnapshot",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "supportingReferralRoutes",
+          "apiName": "referralRoutes",
           "cardinality": "MANY",
-          "displayName": "supportingReferralRoutes",
-          "linkTypeRid": "ri.SuiminEvidenceGrade.evidence-grade-supports-referral.SuiminReferralRoute",
+          "displayName": "referralRoutes",
+          "linkTypeRid": "ri.SuiminEvidenceGrade.evidence-graded-for-route.SuiminReferralRoute",
           "objectTypeApiName": "SuiminReferralRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "feedingSyntheses",
+          "apiName": "treatmentSyntheses",
           "cardinality": "MANY",
-          "displayName": "feedingSyntheses",
-          "linkTypeRid": "ri.SuiminEvidenceGrade.evidence-grade-feeds-synthesis.SuiminTreatmentSynthesis",
+          "displayName": "treatmentSyntheses",
+          "linkTypeRid": "ri.SuiminEvidenceGrade.graded-evidence-feeds-synthesis.SuiminTreatmentSynthesis",
           "objectTypeApiName": "SuiminTreatmentSynthesis",
           "status": "ACTIVE"
         }
@@ -1491,8 +1705,8 @@
         "aliases": [],
         "apiName": "SuiminEvidenceGrade",
         "datasources": [],
-        "description": "A population-level evidence grade assigned to a source or claim by the suimin evidence grade cell.",
-        "displayName": "Suimin Evidence Grade",
+        "description": "A population-level evidence grade assigned by the suimin_evidence_grade cell to a source of evidence.",
+        "displayName": "Evidence Grade",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1501,6 +1715,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuiminEvidenceGrade.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.SuiminEvidenceGrade.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1585,24 +1823,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresCorroboration": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresCorroboration",
-            "rid": "ri.SuiminEvidenceGrade.requiresCorroboration",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuiminEvidenceGrade.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SourceCount",
-            "rid": "ri.SuiminEvidenceGrade.sourceCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuiminEvidenceGrade.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceIdentifier",
+            "rid": "ri.SuiminEvidenceGrade.sourceIdentifier",
             "status": {
               "type": "active"
             },
@@ -1643,7 +1893,7 @@
     "SuiminReferralRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1652,12 +1902,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedEvidenceGrade",
+          "apiName": "evidenceGrades",
           "cardinality": "ONE",
-          "displayName": "supportedEvidenceGrade",
+          "displayName": "evidenceGrades",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SuiminEvidenceGrade.evidence-grade-supports-referral.SuiminReferralRoute",
+          "linkTypeRid": "ri.SuiminEvidenceGrade.evidence-graded-for-route.SuiminReferralRoute",
           "objectTypeApiName": "SuiminEvidenceGrade",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "flowGraphs",
+          "cardinality": "ONE",
+          "displayName": "flowGraphs",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShionomeFlowGraph.flow-graph-contextualizes-route.SuiminReferralRoute",
+          "objectTypeApiName": "ShionomeFlowGraph",
           "status": "ACTIVE"
         }
       ],
@@ -1665,8 +1924,8 @@
         "aliases": [],
         "apiName": "SuiminReferralRoute",
         "datasources": [],
-        "description": "A routing decision directing a person toward local care resources, governed by the suimin referral router cell.",
-        "displayName": "Suimin Referral Route",
+        "description": "A routing decision directing a person toward local care resources, produced by the suimin_referral_router cell.",
+        "displayName": "Referral Route",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1675,6 +1934,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuiminReferralRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1687,24 +1958,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationType": {
+          "destinationCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DestinationType",
-            "rid": "ri.SuiminReferralRoute.destinationType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disclaimerAcknowledged": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DisclaimerAcknowledged",
-            "rid": "ri.SuiminReferralRoute.disclaimerAcknowledged",
+            "displayName": "DestinationCode",
+            "rid": "ri.SuiminReferralRoute.destinationCode",
             "status": {
               "type": "active"
             },
@@ -1759,6 +2018,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuiminReferralRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuiminReferralRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "routedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1785,7 +2068,7 @@
           },
           "urgencyLevel": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
             "displayName": "UrgencyLevel",
             "rid": "ri.SuiminReferralRoute.urgencyLevel",
@@ -1817,7 +2100,7 @@
     "SuiminTreatmentSynthesis": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1826,18 +2109,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "fedEvidenceGrade",
+          "apiName": "evidenceGrades",
           "cardinality": "ONE",
-          "displayName": "fedEvidenceGrade",
+          "displayName": "evidenceGrades",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SuiminEvidenceGrade.evidence-grade-feeds-synthesis.SuiminTreatmentSynthesis",
+          "linkTypeRid": "ri.SuiminEvidenceGrade.graded-evidence-feeds-synthesis.SuiminTreatmentSynthesis",
           "objectTypeApiName": "SuiminEvidenceGrade",
           "status": "ACTIVE"
         },
         {
-          "apiName": "drivingSocialPosts",
+          "apiName": "socialPosts",
           "cardinality": "MANY",
-          "displayName": "drivingSocialPosts",
+          "displayName": "socialPosts",
           "linkTypeRid": "ri.SuiminTreatmentSynthesis.synthesis-drives-social-post.ShionomeSocialPost",
           "objectTypeApiName": "ShionomeSocialPost",
           "status": "ACTIVE"
@@ -1847,8 +2130,8 @@
         "aliases": [],
         "apiName": "SuiminTreatmentSynthesis",
         "datasources": [],
-        "description": "A synthesized population-level treatment summary produced by the suimin treatment synthesize cell, explicitly non-individual.",
-        "displayName": "Suimin Treatment Synthesis",
+        "description": "A population-level treatment summary synthesized by the suimin_treatment_synthesize cell from graded evidence.",
+        "displayName": "Treatment Synthesis",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1857,12 +2140,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuiminTreatmentSynthesis.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SuiminTreatmentSynthesis.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disclaimerApplied": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DisclaimerApplied",
+            "rid": "ri.SuiminTreatmentSynthesis.disclaimerApplied",
             "status": {
               "type": "active"
             },
@@ -1893,12 +2200,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceBasisCount": {
+          "evidenceCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "EvidenceBasisCount",
-            "rid": "ri.SuiminTreatmentSynthesis.evidenceBasisCount",
+            "displayName": "EvidenceCount",
+            "rid": "ri.SuiminTreatmentSynthesis.evidenceCount",
             "status": {
               "type": "active"
             },
@@ -1929,24 +2236,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isIndividualRecommendation": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsIndividualRecommendation",
-            "rid": "ri.SuiminTreatmentSynthesis.isIndividualRecommendation",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuiminTreatmentSynthesis.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "synthesisSummary": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SynthesisSummary",
-            "rid": "ri.SuiminTreatmentSynthesis.synthesisSummary",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuiminTreatmentSynthesis.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "summaryText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SummaryText",
+            "rid": "ri.SuiminTreatmentSynthesis.summaryText",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2314,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shionomeSuiminPipelineGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shionomeSuiminPipelineGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shionome-suimin-pipeline-to-repository-anchor.ShionomeRegimeSnapshot",
+          "objectTypeApiName": "ShionomeRegimeSnapshot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shionomeSuiminPipelineDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shionomeSuiminPipelineDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shionome-suimin-pipeline-to-canonical-parent.ShionomeRegimeSnapshot",
+          "objectTypeApiName": "ShionomeRegimeSnapshot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMagatama",
-    "description": "Ontology for the Shionome flow-analysis and Suimin evidence pipeline within the Tamaki artificial organism, governing regime observation, evidence grading, and referral routing without individual diag",
-    "displayName": "Magatama Flow & Evidence Ontology",
+    "description": "Ontology for the magatama actor's flow-analysis and population-level evidence pipeline, covering regime observation, evidence grading, referral routing, treatment synthesis, and social-post governance",
+    "displayName": "Shionome Flow & Suimin Evidence Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-magatama-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
