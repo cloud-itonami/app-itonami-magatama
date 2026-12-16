@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SuiminEvidenceGrade } from './SuiminEvidenceGrade.js';
+import type { ShionomeFlowGraph } from './ShionomeFlowGraph.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,32 @@ import type {
 
 export namespace SuiminReferralRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationType'
-    | 'disclaimerAcknowledged'
+    | 'destinationCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routedAt'
     | 'updatedAt'
     | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedEvidenceGrade: $SingleLinkAccessor<SuiminEvidenceGrade>;
+    readonly evidenceGrades: $SingleLinkAccessor<SuiminEvidenceGrade>;
+    readonly flowGraphs: $SingleLinkAccessor<ShionomeFlowGraph>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +53,9 @@ export namespace SuiminReferralRoute {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationType'
+     *   display name: 'DestinationCode'
      */
-    readonly destinationType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisclaimerAcknowledged'
-     */
-    readonly disclaimerAcknowledged: $PropType['boolean'] | undefined;
+    readonly destinationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +83,18 @@ export namespace SuiminReferralRoute {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RoutedAt'
      */
     readonly routedAt: $PropType['timestamp'] | undefined;
@@ -93,7 +109,7 @@ export namespace SuiminReferralRoute {
      *
      *   display name: 'UrgencyLevel'
      */
-    readonly urgencyLevel: $PropType['string'] | undefined;
+    readonly urgencyLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +146,8 @@ export interface SuiminReferralRoute extends $ObjectTypeDefinition {
     strictProps: SuiminReferralRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SuiminReferralRoute';
-    description: 'A routing decision directing a person toward local care resources, governed by the suimin referral router cell.';
-    displayName: 'Suimin Referral Route';
+    description: 'A routing decision directing a person toward local care resources, produced by the suimin_referral_router cell.';
+    displayName: 'Referral Route';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +155,25 @@ export interface SuiminReferralRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedEvidenceGrade: $ObjectMetadata.Link<SuiminEvidenceGrade, false>;
+      evidenceGrades: $ObjectMetadata.Link<SuiminEvidenceGrade, false>;
+      flowGraphs: $ObjectMetadata.Link<ShionomeFlowGraph, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +183,9 @@ export interface SuiminReferralRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationType'
+       *   display name: 'DestinationCode'
        */
-      destinationType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisclaimerAcknowledged'
-       */
-      disclaimerAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      destinationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +213,18 @@ export interface SuiminReferralRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RoutedAt'
        */
       routedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -210,7 +239,7 @@ export interface SuiminReferralRoute extends $ObjectTypeDefinition {
        *
        *   display name: 'UrgencyLevel'
        */
-      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      urgencyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

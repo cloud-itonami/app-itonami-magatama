@@ -17,23 +17,32 @@ import type {
 
 export namespace ShionomeSocialPost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasDisclaimer'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'postContent'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'signatureVerified'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivenSynthesis: $SingleLinkAccessor<SuiminTreatmentSynthesis>;
+    readonly treatmentSyntheses: $SingleLinkAccessor<SuiminTreatmentSynthesis>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +76,15 @@ export namespace ShionomeSocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'HasDisclaimer'
+     *   display name: 'IsPublished'
      */
-    readonly hasDisclaimer: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +97,12 @@ export namespace ShionomeSocialPost {
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface ShionomeSocialPost extends $ObjectTypeDefinition {
     strictProps: ShionomeSocialPost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShionomeSocialPost';
-    description: 'A published social communication artifact produced by the shionome social post cell, subject to disclaimer and signature gates.';
-    displayName: 'Shionome Social Post';
+    description: 'A governed social media post produced by the shionome_social_post cell, subject to disclaimer and signature gates.';
+    displayName: 'Social Post';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface ShionomeSocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivenSynthesis: $ObjectMetadata.Link<SuiminTreatmentSynthesis, false>;
+      treatmentSyntheses: $ObjectMetadata.Link<SuiminTreatmentSynthesis, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +211,15 @@ export interface ShionomeSocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasDisclaimer'
+       *   display name: 'IsPublished'
        */
-      hasDisclaimer: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,6 +232,12 @@ export interface ShionomeSocialPost extends $ObjectTypeDefinition {
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

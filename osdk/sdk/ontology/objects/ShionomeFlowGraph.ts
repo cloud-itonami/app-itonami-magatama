@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShionomeRegimeSnapshot } from './ShionomeRegimeSnapshot.js';
+import type { SuiminReferralRoute } from './SuiminReferralRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +18,7 @@ import type {
 
 export namespace ShionomeFlowGraph {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'edgeCount'
     | 'egressPermitted'
@@ -24,17 +26,25 @@ export namespace ShionomeFlowGraph {
     | 'executionMode'
     | 'governanceStatus'
     | 'graphVersion'
-    | 'isStable'
-    | 'lastComputedAt'
+    | 'lastRecomputedAt'
     | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly regimeSnapshots: ShionomeRegimeSnapshot.ObjectSet;
+    readonly referralRoutes: SuiminReferralRoute.ObjectSet;
+    readonly regimeSnapshots: $SingleLinkAccessor<ShionomeRegimeSnapshot>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,25 +86,31 @@ export namespace ShionomeFlowGraph {
      *
      *   display name: 'GraphVersion'
      */
-    readonly graphVersion: $PropType['string'] | undefined;
+    readonly graphVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsStable'
+     *   display name: 'LastRecomputedAt'
      */
-    readonly isStable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastComputedAt'
-     */
-    readonly lastComputedAt: $PropType['timestamp'] | undefined;
+    readonly lastRecomputedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'NodeCount'
      */
     readonly nodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +153,8 @@ export interface ShionomeFlowGraph extends $ObjectTypeDefinition {
     strictProps: ShionomeFlowGraph.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShionomeFlowGraph';
-    description: 'A directed graph of flow states and transitions observed by the magatama organ, representing aggregate regime dynamics across the Tamaki organism.';
-    displayName: 'Shionome Flow Graph';
+    description: 'A directed graph of flow nodes and edges representing population movement patterns across the Shionome pipeline.';
+    displayName: 'Flow Graph';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +162,25 @@ export interface ShionomeFlowGraph extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      regimeSnapshots: $ObjectMetadata.Link<ShionomeRegimeSnapshot, true>;
+      referralRoutes: $ObjectMetadata.Link<SuiminReferralRoute, true>;
+      regimeSnapshots: $ObjectMetadata.Link<ShionomeRegimeSnapshot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,25 +222,31 @@ export interface ShionomeFlowGraph extends $ObjectTypeDefinition {
        *
        *   display name: 'GraphVersion'
        */
-      graphVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      graphVersion: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsStable'
+       *   display name: 'LastRecomputedAt'
        */
-      isStable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastComputedAt'
-       */
-      lastComputedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRecomputedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'NodeCount'
        */
       nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

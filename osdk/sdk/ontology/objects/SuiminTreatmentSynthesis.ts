@@ -18,30 +18,45 @@ import type {
 
 export namespace SuiminTreatmentSynthesis {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disclaimerApplied'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceBasisCount'
+    | 'evidenceCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isIndividualRecommendation'
-    | 'synthesisSummary'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'summaryText'
     | 'synthesizedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivingSocialPosts: ShionomeSocialPost.ObjectSet;
-    readonly fedEvidenceGrade: $SingleLinkAccessor<SuiminEvidenceGrade>;
+    readonly evidenceGrades: $SingleLinkAccessor<SuiminEvidenceGrade>;
+    readonly socialPosts: ShionomeSocialPost.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisclaimerApplied'
+     */
+    readonly disclaimerApplied: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +72,9 @@ export namespace SuiminTreatmentSynthesis {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceBasisCount'
+     *   display name: 'EvidenceCount'
      */
-    readonly evidenceBasisCount: $PropType['integer'] | undefined;
+    readonly evidenceCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +90,21 @@ export namespace SuiminTreatmentSynthesis {
     /**
      *   property status: active
      *
-     *   display name: 'IsIndividualRecommendation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isIndividualRecommendation: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SynthesisSummary'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly synthesisSummary: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SummaryText'
+     */
+    readonly summaryText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +153,8 @@ export interface SuiminTreatmentSynthesis extends $ObjectTypeDefinition {
     strictProps: SuiminTreatmentSynthesis.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SuiminTreatmentSynthesis';
-    description: 'A synthesized population-level treatment summary produced by the suimin treatment synthesize cell, explicitly non-individual.';
-    displayName: 'Suimin Treatment Synthesis';
+    description: 'A population-level treatment summary synthesized by the suimin_treatment_synthesize cell from graded evidence.';
+    displayName: 'Treatment Synthesis';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +162,14 @@ export interface SuiminTreatmentSynthesis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingSocialPosts: $ObjectMetadata.Link<ShionomeSocialPost, true>;
-      fedEvidenceGrade: $ObjectMetadata.Link<SuiminEvidenceGrade, false>;
+      evidenceGrades: $ObjectMetadata.Link<SuiminEvidenceGrade, false>;
+      socialPosts: $ObjectMetadata.Link<ShionomeSocialPost, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,21 @@ export interface SuiminTreatmentSynthesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisclaimerApplied'
+       */
+      disclaimerApplied: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,9 +208,9 @@ export interface SuiminTreatmentSynthesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceBasisCount'
+       *   display name: 'EvidenceCount'
        */
-      evidenceBasisCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      evidenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +226,21 @@ export interface SuiminTreatmentSynthesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsIndividualRecommendation'
+       *   display name: 'OntologyVerificationState'
        */
-      isIndividualRecommendation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SynthesisSummary'
+       *   display name: 'RepositoryAnchorId'
        */
-      synthesisSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SummaryText'
+       */
+      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

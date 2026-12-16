@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShionomeFlowGraph } from './ShionomeFlowGraph.js';
-import type { SuiminEvidenceGrade } from './SuiminEvidenceGrade.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +19,34 @@ import type {
 
 export namespace ShionomeRegimeSnapshot {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'flowMagnitude'
     | 'governanceStatus'
-    | 'isAnomalous'
+    | 'isStable'
     | 'observedAt'
+    | 'ontologyVerificationState'
     | 'regimeLabel'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingFlowGraph: $SingleLinkAccessor<ShionomeFlowGraph>;
-    readonly informedEvidenceGrades: SuiminEvidenceGrade.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly flowGraphs: ShionomeFlowGraph.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +74,21 @@ export namespace ShionomeRegimeSnapshot {
     /**
      *   property status: active
      *
+     *   display name: 'FlowMagnitude'
+     */
+    readonly flowMagnitude: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAnomalous'
+     *   display name: 'IsStable'
      */
-    readonly isAnomalous: $PropType['boolean'] | undefined;
+    readonly isStable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +98,21 @@ export namespace ShionomeRegimeSnapshot {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegimeLabel'
      */
     readonly regimeLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +155,8 @@ export interface ShionomeRegimeSnapshot extends $ObjectTypeDefinition {
     strictProps: ShionomeRegimeSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShionomeRegimeSnapshot';
-    description: 'An aggregate observation of population-level regime state captured by the regime observer cell.';
-    displayName: 'Shionome Regime Snapshot';
+    description: 'An aggregate observation of population-level flow regimes captured by the shionome_regime_observer cell.';
+    displayName: 'Regime Snapshot';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +164,15 @@ export interface ShionomeRegimeSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingFlowGraph: $ObjectMetadata.Link<ShionomeFlowGraph, false>;
-      informedEvidenceGrades: $ObjectMetadata.Link<SuiminEvidenceGrade, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      flowGraphs: $ObjectMetadata.Link<ShionomeFlowGraph, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +181,9 @@ export interface ShionomeRegimeSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +211,21 @@ export interface ShionomeRegimeSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FlowMagnitude'
+       */
+      flowMagnitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAnomalous'
+       *   display name: 'IsStable'
        */
-      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +235,21 @@ export interface ShionomeRegimeSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegimeLabel'
        */
       regimeLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

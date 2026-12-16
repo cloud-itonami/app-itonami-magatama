@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.magatamaflowevidence.ontology
+(ontology cloud.itonami.shionomesuiminpipeline.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-magatama")
-  (:iri-base "https://itonami.cloud/ns/magatama-flow-evidence#")
+  (:iri-base "https://itonami.cloud/ns/shionome-suimin-pipeline#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :magatama-flow-evidence/ShionomeFlowGraph
+  (class :shionome-suimin-pipeline/ShionomeRegimeSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:magatama-flow-evidence/DomainGovernedArtifact])
-    (:primary-key :magatama-flow-evidence/entityId)
-    (:required [:magatama-flow-evidence/entityId :magatama-flow-evidence/graphVersion :magatama-flow-evidence/nodeCount :magatama-flow-evidence/edgeCount :magatama-flow-evidence/lastComputedAt :magatama-flow-evidence/isStable])
-    (:invariant "A flow graph must have nodeCount > 0 and edgeCount >= 0; isStable must only be true when no edge weight has changed in the last observation")
-    (:meaning "Governs structural integrity of the Shionome flow graph"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shionome-suimin-pipeline/entityId)
+    (:required [:shionome-suimin-pipeline/entityId :shionome-suimin-pipeline/regimeLabel :shionome-suimin-pipeline/observedAt :shionome-suimin-pipeline/flowMagnitude :shionome-suimin-pipeline/isStable])
+    (:invariant "A ShionomeRegimeSnapshot must not reference any individual identifier; flowMagnitude must be >= 0.")
+    (:meaning "Enforces that regime snapshots are aggregate-only and never contain individual-level data."))
 
-  (class :magatama-flow-evidence/ShionomeRegimeSnapshot
+  (class :shionome-suimin-pipeline/ShionomeFlowGraph
     (:extends [:kotoba/Resource])
-    (:implements [:magatama-flow-evidence/DomainGovernedArtifact])
-    (:primary-key :magatama-flow-evidence/entityId)
-    (:required [:magatama-flow-evidence/entityId :magatama-flow-evidence/regimeLabel :magatama-flow-evidence/confidenceScore :magatama-flow-evidence/observedAt :magatama-flow-evidence/isAnomalous])
-    (:invariant "requiresCorroboration must be true whenever sourceCount < 2; gradeLevel 'high' must not be assigned without at least 3 corroborating sources")
-    (:meaning "Enforces evidence quality thresholds before downstream use"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shionome-suimin-pipeline/entityId)
+    (:required [:shionome-suimin-pipeline/entityId :shionome-suimin-pipeline/graphVersion :shionome-suimin-pipeline/nodeCount :shionome-suimin-pipeline/edgeCount :shionome-suimin-pipeline/lastRecomputedAt])
+    (:invariant "A SuiminReferralRoute must have at least one linked SuiminEvidenceGrade with gradeLevel in {'high','moderate'}.")
+    (:meaning "Guarantees that no referral route is created without at least one graded evidence source."))
 
-  (class :magatama-flow-evidence/SuiminEvidenceGrade
+  (class :shionome-suimin-pipeline/SuiminEvidenceGrade
     (:extends [:kotoba/Resource])
-    (:implements [:magatama-flow-evidence/DomainGovernedArtifact])
-    (:primary-key :magatama-flow-evidence/entityId)
-    (:required [:magatama-flow-evidence/entityId :magatama-flow-evidence/gradeLevel :magatama-flow-evidence/sourceCount :magatama-flow-evidence/gradedAt :magatama-flow-evidence/requiresCorroboration])
-    (:invariant "disclaimerAcknowledged must be true before any referral route is created; urgencyLevel 'immediate' requires a corresponding high evidence gr")
-    (:meaning "Prevents unauthorized or unsafe referral routing"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shionome-suimin-pipeline/entityId)
+    (:required [:shionome-suimin-pipeline/entityId :shionome-suimin-pipeline/sourceIdentifier :shionome-suimin-pipeline/gradeLevel :shionome-suimin-pipeline/confidenceScore :shionome-suimin-pipeline/gradedAt])
+    (:invariant "disclaimerApplied must be true before isPublished or publishedAt is set on SuiminTreatmentSynthesis or ShionomeSocialPost.")
+    (:meaning "Ensures that no treatment synthesis or social post is published without the mandatory disclaimer."))
 
-  (class :magatama-flow-evidence/SuiminReferralRoute
+  (class :shionome-suimin-pipeline/SuiminReferralRoute
     (:extends [:kotoba/Resource])
-    (:implements [:magatama-flow-evidence/DomainGovernedArtifact])
-    (:primary-key :magatama-flow-evidence/entityId)
-    (:required [:magatama-flow-evidence/entityId :magatama-flow-evidence/destinationType :magatama-flow-evidence/urgencyLevel :magatama-flow-evidence/routedAt :magatama-flow-evidence/disclaimerAcknowledged])
-    (:invariant "isIndividualRecommendation must always be false; any synthesis referencing a single person's data must be rejected at creation time.")
-    (:meaning "Enforces the prohibition on individual treatment recommendations"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shionome-suimin-pipeline/entityId)
+    (:required [:shionome-suimin-pipeline/entityId :shionome-suimin-pipeline/destinationCode :shionome-suimin-pipeline/urgencyLevel :shionome-suimin-pipeline/routedAt])
+    (:invariant "egressPermitted must be false on any SuiminReferralRoute unless explicitly authorized by an operator action.")
+    (:meaning "Enforces the Green-Cross ADR-2608130100 egress posture constraint."))
 
-  (class :magatama-flow-evidence/ShionomeSocialPost
+  (class :shionome-suimin-pipeline/SuiminTreatmentSynthesis
     (:extends [:kotoba/Resource])
-    (:implements [:magatama-flow-evidence/DomainGovernedArtifact])
-    (:primary-key :magatama-flow-evidence/entityId)
-    (:required [:magatama-flow-evidence/entityId :magatama-flow-evidence/postContent :magatama-flow-evidence/publishedAt :magatama-flow-evidence/hasDisclaimer :magatama-flow-evidence/signatureVerified])
-    (:invariant "hasDisclaimer and signatureVerified must both be true before publishedAt is set; a post without both gates must remain in draft state.")
-    (:meaning "Guarantees publication gates for social communications"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shionome-suimin-pipeline/entityId)
+    (:required [:shionome-suimin-pipeline/entityId :shionome-suimin-pipeline/summaryText :shionome-suimin-pipeline/evidenceCount :shionome-suimin-pipeline/synthesizedAt :shionome-suimin-pipeline/disclaimerApplied])
+    (:invariant "signatureVerified must be true before isPublished transitions to true on ShionomeSocialPost.")
+    (:meaning "Guarantees that social posts cannot be published without verified signatures."))
 
-  (class :magatama-flow-evidence/SuiminTreatmentSynthesis
+  (class :shionome-suimin-pipeline/ShionomeSocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:magatama-flow-evidence/DomainGovernedArtifact])
-    (:primary-key :magatama-flow-evidence/entityId)
-    (:required [:magatama-flow-evidence/entityId :magatama-flow-evidence/synthesisSummary :magatama-flow-evidence/evidenceBasisCount :magatama-flow-evidence/synthesizedAt :magatama-flow-evidence/isIndividualRecommendation])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shionome-suimin-pipeline/entityId)
+    (:required [:shionome-suimin-pipeline/entityId :shionome-suimin-pipeline/postContent :shionome-suimin-pipeline/isPublished :shionome-suimin-pipeline/signatureVerified :shionome-suimin-pipeline/publishedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A synthesized population-level treatment summary produced by the suimin treatment synthesize cell, explicitly non-individual."))
+    (:meaning "A governed social media post produced by the shionome_social_post cell, subject to disclaimer and signature gates."))
 
-  (relation :magatama-flow-evidence/flowGraphContainsRegime
-    (:from :magatama-flow-evidence/ShionomeFlowGraph)
-    (:to :magatama-flow-evidence/ShionomeRegimeSnapshot)
-    (:foreign-key :magatama-flow-evidence/entityId))
+  (relation :shionome-suimin-pipeline/regimeInformsFlowGraph
+    (:from :shionome-suimin-pipeline/ShionomeRegimeSnapshot)
+    (:to :shionome-suimin-pipeline/ShionomeFlowGraph)
+    (:foreign-key :shionome-suimin-pipeline/entityId))
 
-  (relation :magatama-flow-evidence/regimeSnapshotInformsEvidence
-    (:from :magatama-flow-evidence/ShionomeRegimeSnapshot)
-    (:to :magatama-flow-evidence/SuiminEvidenceGrade)
-    (:foreign-key :magatama-flow-evidence/entityId))
+  (relation :shionome-suimin-pipeline/evidenceGradedForRoute
+    (:from :shionome-suimin-pipeline/SuiminEvidenceGrade)
+    (:to :shionome-suimin-pipeline/SuiminReferralRoute)
+    (:foreign-key :shionome-suimin-pipeline/entityId))
 
-  (relation :magatama-flow-evidence/evidenceGradeSupportsReferral
-    (:from :magatama-flow-evidence/SuiminEvidenceGrade)
-    (:to :magatama-flow-evidence/SuiminReferralRoute)
-    (:foreign-key :magatama-flow-evidence/entityId))
+  (relation :shionome-suimin-pipeline/gradedEvidenceFeedsSynthesis
+    (:from :shionome-suimin-pipeline/SuiminEvidenceGrade)
+    (:to :shionome-suimin-pipeline/SuiminTreatmentSynthesis)
+    (:foreign-key :shionome-suimin-pipeline/entityId))
 
-  (relation :magatama-flow-evidence/evidenceGradeFeedsSynthesis
-    (:from :magatama-flow-evidence/SuiminEvidenceGrade)
-    (:to :magatama-flow-evidence/SuiminTreatmentSynthesis)
-    (:foreign-key :magatama-flow-evidence/entityId))
+  (relation :shionome-suimin-pipeline/synthesisDrivesSocialPost
+    (:from :shionome-suimin-pipeline/SuiminTreatmentSynthesis)
+    (:to :shionome-suimin-pipeline/ShionomeSocialPost)
+    (:foreign-key :shionome-suimin-pipeline/entityId))
 
-  (relation :magatama-flow-evidence/synthesisDrivesSocialPost
-    (:from :magatama-flow-evidence/SuiminTreatmentSynthesis)
-    (:to :magatama-flow-evidence/ShionomeSocialPost)
-    (:foreign-key :magatama-flow-evidence/entityId))
+  (relation :shionome-suimin-pipeline/flowGraphContextualizesRoute
+    (:from :shionome-suimin-pipeline/ShionomeFlowGraph)
+    (:to :shionome-suimin-pipeline/SuiminReferralRoute)
+    (:foreign-key :shionome-suimin-pipeline/entityId))
 
-  (action :magatama-flow-evidence/recompute-flow-graph
-    (:target :magatama-flow-evidence/ShionomeFlowGraph)
+  (cross-relation :shionome-suimin-pipeline/shionomeSuiminPipelineToRepositoryAnchor
+    (:from :shionome-suimin-pipeline/ShionomeRegimeSnapshot)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shionome-suimin-pipeline/repositoryAnchorId))
+
+  (cross-relation :shionome-suimin-pipeline/shionomeSuiminPipelineToCanonicalParent
+    (:from :shionome-suimin-pipeline/ShionomeRegimeSnapshot)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shionome-suimin-pipeline/canonicalTargetId))
+
+  (action :shionome-suimin-pipeline/grade-evidence-source
+    (:target :shionome-suimin-pipeline/SuiminEvidenceGrade)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger recomputation of the flow graph topology and transition weights from the latest regime observations."))
+    (:meaning "Assigns a population-level evidence grade to a source, computing confidence and validation digest."))
 
-  (action :magatama-flow-evidence/grade-evidence-source
-    (:target :magatama-flow-evidence/SuiminEvidenceGrade)
+  (action :shionome-suimin-pipeline/route-referral
+    (:target :shionome-suimin-pipeline/SuiminReferralRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign or update an evidence grade for a source based on corroboration count and recency checks."))
+    (:meaning "Creates a referral route directing toward local care resources based on graded evidence and flow context."))
 
-  (action :magatama-flow-evidence/route-referral
-    (:target :magatama-flow-evidence/SuiminReferralRoute)
+  (action :shionome-suimin-pipeline/synthesize-treatment-summary
+    (:target :shionome-suimin-pipeline/SuiminTreatmentSynthesis)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a referral route to local care resources after passing the suimin disclaimer gate."))
+    (:meaning "Produces a population-level treatment summary from graded evidence, applying mandatory disclaimers."))
 
-  (action :magatama-flow-evidence/synthesize-treatment-summary
-    (:target :magatama-flow-evidence/SuiminTreatmentSynthesis)
+  (action :shionome-suimin-pipeline/publish-social-post
+    (:target :shionome-suimin-pipeline/ShionomeSocialPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Produce a population-level treatment synthesis from graded evidence, enforcing the no-individual-recommendation invariant."))
+    (:meaning "Publishes a social post after passing disclaimer, operator, and signature gates."))
 
-  (action :magatama-flow-evidence/publish-social-post
-    (:target :magatama-flow-evidence/ShionomeSocialPost)
+  (action :shionome-suimin-pipeline/recompute-flow-graph
+    (:target :shionome-suimin-pipeline/ShionomeFlowGraph)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publish a social communication artifact after verifying disclaimer presence and operator signature gates."))
+    (:meaning "Triggers recomputation of the flow graph from the latest regime snapshots."))
 
 )

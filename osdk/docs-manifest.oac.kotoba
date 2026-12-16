@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-magatama
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.shionomesuiminpipeline.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-magatama")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 693)
+    (:md/sha256 "69edc4b98acf48226af618cc81726f0d846cf73a409c058aec2e047f43d56b56"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "src/magatama/cells/suimin_disclaimer_gate/README.md")
+    (:md/role :readme)
+    (:md/bytes 1117)
+    (:md/sha256 "9bc7b6c26908f7734f802a38aab187209a8a774aaa94cabc4bbc23ed4b8434cd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "src/magatama/cells/suimin_evidence_grade/README.md")
+    (:md/role :readme)
+    (:md/bytes 989)
+    (:md/sha256 "507b09273ea7ac9670d923bde95185ff45f162f6aa038755ea95a326515fe1f3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "src/magatama/cells/suimin_referral_router/README.md")
+    (:md/role :readme)
+    (:md/bytes 958)
+    (:md/sha256 "66c36da0a929e46c77d89d2c51aabcbe2a1b928bcafe80d057db646f6ee89349"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "src/magatama/cells/suimin_source_ingest/README.md")
+    (:md/role :readme)
+    (:md/bytes 1303)
+    (:md/sha256 "9aa86b5c84a7c88e7b7275e1ac983ee5a4f1a69e27715cc54e22425a2450924c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "src/magatama/cells/suimin_treatment_synthesize/README.md")
+    (:md/role :readme)
+    (:md/bytes 1319)
+    (:md/sha256 "5c4c9f9db7c65350e6003509353e503e1849e5309925d7bdaa9df58c7887ad1f"))
+
+)

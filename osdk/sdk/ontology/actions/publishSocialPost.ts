@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    hasDisclaimer: {
-      displayName: 'HasDisclaimer';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     postContent: {
       displayName: 'PostContent';
@@ -56,13 +68,19 @@ export namespace publishSocialPost {
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     signatureVerified: {
       displayName: 'SignatureVerified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     updatedAt: {
@@ -80,9 +98,11 @@ export namespace publishSocialPost {
   };
 
   /**
-   * Publish a social communication artifact after verifying disclaimer presence and operator signature gates.
+   * Publishes a social post after passing disclaimer, operator, and signature gates.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace publishSocialPost {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasDisclaimer: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly postContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly signatureVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signatureVerified: ActionParam.PrimitiveType<'boolean'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace publishSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish a social communication artifact after verifying disclaimer presence and operator signature gates.
+     * Publishes a social post after passing disclaimer, operator, and signature gates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialPost.Params,
@@ -124,28 +148,31 @@ export namespace publishSocialPost {
 }
 
 /**
- * Publish a social communication artifact after verifying disclaimer presence and operator signature gates.
+ * Publishes a social post after passing disclaimer, operator, and signature gates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasDisclaimer
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} postContent
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [signatureVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} signatureVerified
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialPost extends ActionDefinition<publishSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialPost';
-    description: 'Publish a social communication artifact after verifying disclaimer presence and operator signature gates.';
+    description: 'Publishes a social post after passing disclaimer, operator, and signature gates.';
     displayName: 'Publish Social Post';
     modifiedEntities: {
       ShionomeSocialPost: {

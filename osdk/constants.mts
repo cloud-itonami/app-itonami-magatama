@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-magatama" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-magatama-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.magatamaflowevidence" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.shionomesuiminpipeline" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiMagatama" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Magatama Flow & Evidence Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Shionome flow-analysis and Suimin evidence pipeline within the Tamaki artificial organism, governing regime observation, evidence grading, and referral routing without individual diag" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/magatama-flow-evidence-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Shionome Flow & Suimin Evidence Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the magatama actor's flow-analysis and population-level evidence pipeline, covering regime observation, evidence grading, referral routing, treatment synthesis, and social-post governance" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "shionomeSuiminPipelineToRepositoryAnchor",
+    "fromObject": "ShionomeRegimeSnapshot",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "shionomeSuiminPipelineToCanonicalParent",
+    "fromObject": "ShionomeRegimeSnapshot",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 6 as const;
+export const SDK_PACKAGE_NAME = "@itonami/shionome-suimin-pipeline-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,18 +39,14 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ShionomeFlowGraph": "entityId",
   "ShionomeRegimeSnapshot": "entityId",
+  "ShionomeFlowGraph": "entityId",
   "SuiminEvidenceGrade": "entityId",
   "SuiminReferralRoute": "entityId",
-  "ShionomeSocialPost": "entityId",
-  "SuiminTreatmentSynthesis": "entityId"
+  "SuiminTreatmentSynthesis": "entityId",
+  "ShionomeSocialPost": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "recompute-flow-graph": {
-    "objectType": "ShionomeFlowGraph",
-    "primaryKey": "entityId"
-  },
   "grade-evidence-source": {
     "objectType": "SuiminEvidenceGrade",
     "primaryKey": "entityId"
@@ -43,6 +61,10 @@ export const ACTION_BINDINGS = {
   },
   "publish-social-post": {
     "objectType": "ShionomeSocialPost",
+    "primaryKey": "entityId"
+  },
+  "recompute-flow-graph": {
+    "objectType": "ShionomeFlowGraph",
     "primaryKey": "entityId"
   }
 } as const;

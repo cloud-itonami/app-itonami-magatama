@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShionomeRegimeSnapshot } from './ShionomeRegimeSnapshot.js';
 import type { SuiminReferralRoute } from './SuiminReferralRoute.js';
 import type { SuiminTreatmentSynthesis } from './SuiminTreatmentSynthesis.js';
 import type {
@@ -19,6 +18,8 @@ import type {
 
 export namespace SuiminEvidenceGrade {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,18 +27,30 @@ export namespace SuiminEvidenceGrade {
     | 'governanceStatus'
     | 'gradedAt'
     | 'gradeLevel'
-    | 'requiresCorroboration'
-    | 'sourceCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceIdentifier'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly feedingSyntheses: SuiminTreatmentSynthesis.ObjectSet;
-    readonly informingRegimeSnapshot: $SingleLinkAccessor<ShionomeRegimeSnapshot>;
-    readonly supportingReferralRoutes: SuiminReferralRoute.ObjectSet;
+    readonly referralRoutes: SuiminReferralRoute.ObjectSet;
+    readonly treatmentSyntheses: SuiminTreatmentSynthesis.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +96,21 @@ export namespace SuiminEvidenceGrade {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresCorroboration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresCorroboration: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceIdentifier'
+     */
+    readonly sourceIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +153,8 @@ export interface SuiminEvidenceGrade extends $ObjectTypeDefinition {
     strictProps: SuiminEvidenceGrade.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SuiminEvidenceGrade';
-    description: 'A population-level evidence grade assigned to a source or claim by the suimin evidence grade cell.';
-    displayName: 'Suimin Evidence Grade';
+    description: 'A population-level evidence grade assigned by the suimin_evidence_grade cell to a source of evidence.';
+    displayName: 'Evidence Grade';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,20 +162,31 @@ export interface SuiminEvidenceGrade extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedingSyntheses: $ObjectMetadata.Link<SuiminTreatmentSynthesis, true>;
-      informingRegimeSnapshot: $ObjectMetadata.Link<ShionomeRegimeSnapshot, false>;
-      supportingReferralRoutes: $ObjectMetadata.Link<SuiminReferralRoute, true>;
+      referralRoutes: $ObjectMetadata.Link<SuiminReferralRoute, true>;
+      treatmentSyntheses: $ObjectMetadata.Link<SuiminTreatmentSynthesis, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +232,21 @@ export interface SuiminEvidenceGrade extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresCorroboration'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresCorroboration: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceIdentifier'
+       */
+      sourceIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
